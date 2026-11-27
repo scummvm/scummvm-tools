@@ -27,6 +27,7 @@
 #include <sys/stat.h>
 #include "common/endian.h"
 
+#include <algorithm>
 #include <vector>
 #include <string>
 
@@ -174,6 +175,8 @@ int main(int argc, char **argv) {
 	countFiles(files, &head, dir, dirname);
 	closedir(dir);
 
+	// Sort the files so the order is consistent between systems
+	std::sort(files.begin(), files.end());
 
 	lab_entry *entries = new lab_entry[head.num_entries];
 	char *str_table = new char[head.string_table_size];
