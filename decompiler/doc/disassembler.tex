@@ -110,7 +110,7 @@ protected:
 	InstVec &_insts;
 	uint32 _addressBase;
 
-	virtual void doDisassemble() throw(std::exception) = 0;
+	virtual void doDisassemble() = 0;
 	virtual void doDumpDisassembly(std::ostream &output);
 
 public:

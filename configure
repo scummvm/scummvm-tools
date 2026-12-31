@@ -1756,6 +1756,20 @@ EOF
 	fi
 	add_to_config_mk_if_yes "$_boost" 'USE_BOOST = 1'
 	echo "$_boost"
+
+	# Boost.Graph requires C++14 since Boost 1.93, and C++17 from Boost 1.95.
+	# Only build the code using Boost as C++17, and only if it is needed.
+	if test "$_boost" = yes ; then
+		echo_n "Checking whether Boost.Graph needs C++17... "
+		_boost_cxx17=no
+		cat > $TMPC << EOF
+#include <boost/graph/adjacency_list.hpp>
+int main(void) { boost::adjacency_list<boost::setS, boost::listS, boost::bidirectionalS> g; add_edge(add_vertex(g), add_vertex(g), g); return 0; }
+EOF
+		cc_check $BOOST_CFLAGS || _boost_cxx17=yes
+		add_to_config_mk_if_yes "$_boost_cxx17" "BOOST_CXXFLAGS = -std=${std_variant}17"
+		echo "$_boost_cxx17"
+	fi
 fi
 
 #

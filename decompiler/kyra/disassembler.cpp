@@ -276,7 +276,7 @@ Kyra::Kyra2Disassembler::~Kyra2Disassembler() {
 	delete[] _funcs;
 }
 
-void Kyra::Kyra2Disassembler::doDisassemble() throw(std::exception) {
+void Kyra::Kyra2Disassembler::doDisassemble() {
 	// Load data
 	IFF_ID id;
 	id = _f.readUint32BE();

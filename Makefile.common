@@ -457,6 +457,8 @@ decompile_OBJS := \
 decompile_LIBS := \
 	-lboost_program_options$(BOOST_SUFFIX)
 
+decompiler/%.o: CXXFLAGS += $(BOOST_CXXFLAGS)
+
 # Decompiler tests
 -include decompiler/test/module.mk
 endif

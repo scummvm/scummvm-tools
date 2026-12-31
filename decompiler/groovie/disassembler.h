@@ -36,9 +36,9 @@ public:
 	GroovieDisassembler(InstVec &insts, const std::vector<GroovieOpcode> &opcodes);
 
 protected:
-	void doDisassemble() throw(UnknownOpcodeException);
-	GroovieOpcode getInstruction(const std::string &name) throw(std::exception);
-	void doAssembly(const std::string &label, std::string &instruction, const std::vector<std::string> &args, const std::string &comment) throw(std::exception);
+	void doDisassemble();
+	GroovieOpcode getInstruction(const std::string &name);
+	void doAssembly(const std::string &label, std::string &instruction, const std::vector<std::string> &args, const std::string &comment);
 
 	InstPtr readInstruction();
 	InstPtr createInstruction(byte opcode);

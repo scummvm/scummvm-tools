@@ -29,7 +29,7 @@
 Scumm::v6::Scummv6Disassembler::Scummv6Disassembler(InstVec &insts) : SimpleDisassembler(insts) {
 }
 
-void Scumm::v6::Scummv6Disassembler::doDisassemble() throw(std::exception) {
+void Scumm::v6::Scummv6Disassembler::doDisassemble() {
 	std::string blockName;
 	for (int i = 0; i < 4; i++) {
 		blockName += _f.readChar();

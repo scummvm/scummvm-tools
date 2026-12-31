@@ -68,15 +68,15 @@ bool Value::isAddress() {
 	return false;
 }
 
-bool Value::isSignedValue() throw(WrongTypeException) {
+bool Value::isSignedValue() {
 	throw WrongTypeException();
 }
 
-int32 Value::getSigned() throw(WrongTypeException) {
+int32 Value::getSigned() {
 	throw WrongTypeException();
 }
 
-uint32 Value::getUnsigned() throw(WrongTypeException) {
+uint32 Value::getUnsigned() {
 	throw WrongTypeException();
 }
 
@@ -86,7 +86,7 @@ ValuePtr Value::dup(std::ostream &output) {
 	return dupValue;
 }
 
-ValuePtr Value::negate() throw(WrongTypeException) {
+ValuePtr Value::negate() {
 	return new NegatedValue(this);
 }
 
@@ -104,15 +104,15 @@ bool IntValue::isInteger() {
 	return true;
 }
 
-bool IntValue::isSignedValue() throw(WrongTypeException) {
+bool IntValue::isSignedValue() {
 	return _isSigned;
 }
 
-int32 IntValue::getSigned() throw(WrongTypeException) {
+int32 IntValue::getSigned() {
 	return _val;
 }
 
-uint32 IntValue::getUnsigned() throw(WrongTypeException) {
+uint32 IntValue::getUnsigned() {
 	return (uint32)_val;
 }
 
@@ -132,7 +132,7 @@ bool AddressValue::isAddress() {
 	return true;
 }
 
-int32 AddressValue::getSigned() throw(WrongTypeException) {
+int32 AddressValue::getSigned() {
 	throw WrongTypeException();
 }
 
@@ -148,7 +148,7 @@ bool RelAddressValue::isAddress() {
 	return true;
 }
 
-uint32 RelAddressValue::getUnsigned() throw(WrongTypeException) {
+uint32 RelAddressValue::getUnsigned() {
 	return _baseaddr + _val;
 }
 
@@ -204,7 +204,7 @@ int BinaryOpValue::precedence() const {
 	return binaryOpPrecedence[_op];
 }
 
-ValuePtr BinaryOpValue::negate() throw(WrongTypeException) {
+ValuePtr BinaryOpValue::negate() {
 	if (negateMap.empty())
 		initNegateMap();
 	if (negateMap.find(_op) == negateMap.end())
@@ -229,7 +229,7 @@ int UnaryOpValue::precedence() const {
 	return kUnaryOpPrecedence;
 }
 
-ValuePtr NegatedValue::negate() throw(WrongTypeException) {
+ValuePtr NegatedValue::negate() {
 	return _operand;
 }
 
