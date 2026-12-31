@@ -27,7 +27,7 @@ TEST_LIBS    := \
 
 #
 TEST_FLAGS   := --runner=StdioPrinter
-TEST_CFLAGS  := -I$(srcdir)/decompiler/test/cxxtest
+TEST_CFLAGS  := $(BOOST_CXXFLAGS) -I$(srcdir)/decompiler/test/cxxtest
 TEST_LDFLAGS := $(decompile_LIBS) $(LDFLAGS)
 
 ifdef HAVE_GCC3
