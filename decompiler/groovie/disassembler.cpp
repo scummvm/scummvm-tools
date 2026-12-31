@@ -334,7 +334,7 @@ ValuePtr GroovieDisassembler::readParameterVideoName() {
 	return new ValuesArrayValue(values);
 }
 
-void GroovieDisassembler::doDisassemble() throw (UnknownOpcodeException) {
+void GroovieDisassembler::doDisassemble() {
 	// Prepare to read the input script
 	_f.seek(0, SEEK_SET);
 
@@ -360,7 +360,7 @@ void GroovieDisassembler::doDisassemble() throw (UnknownOpcodeException) {
 		_insts.push_back(createInstruction(0));
 }
 
-GroovieOpcode GroovieDisassembler::getInstruction(const std::string &name) throw(std::exception) {
+GroovieOpcode GroovieDisassembler::getInstruction(const std::string &name) {
 	for(auto &i : _opcodes) {
 		if(name == i.name) {
 			return i;
@@ -369,7 +369,7 @@ GroovieOpcode GroovieDisassembler::getInstruction(const std::string &name) throw
 	throw std::runtime_error("Unable to find instruction: " + name);
 }
 
-void GroovieDisassembler::doAssembly(const std::string &label, std::string &instruction, const std::vector<std::string> &args, const std::string &comment) throw(std::exception) {
+void GroovieDisassembler::doAssembly(const std::string &label, std::string &instruction, const std::vector<std::string> &args, const std::string &comment) {
 	// find the matching instruction name
 	GroovieOpcode inst = getInstruction(instruction);
 	

@@ -41,7 +41,7 @@ public:
 	 */
 	Scummv6Disassembler(InstVec &insts);
 
-	void doDisassemble() throw(std::exception);
+	void doDisassemble();
 
 	ValuePtr readParameter(InstPtr inst, char type);
 

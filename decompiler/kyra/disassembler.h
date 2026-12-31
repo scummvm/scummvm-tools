@@ -94,7 +94,7 @@ public:
 	 */
 	Kyra2Disassembler(Kyra2Engine *engine, InstVec &insts);
 	~Kyra2Disassembler();
-	void doDisassemble() throw(std::exception);
+	void doDisassemble();
 };
 
 } // End of namespace Kyra

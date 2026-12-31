@@ -90,7 +90,7 @@ public:
 	 * @return True if the integer value is signed, false if it is not.
 	 * @throws WrongTypeException if the value is not an integer.
 	 */
-	virtual bool isSignedValue() throw(WrongTypeException);
+	virtual bool isSignedValue();
 
 	/**
 	 * Retrieves a signed integer representing the value, if possible.
@@ -98,7 +98,7 @@ public:
 	 * @return A signed integer representing the value, if possible.
 	 * @throws WrongTypeException if the value is not an integer.
 	 */
-	virtual int32 getSigned() throw(WrongTypeException);
+	virtual int32 getSigned();
 
 	/**
 	 * Retrieves an unsigned integer representing the value, if possible.
@@ -106,7 +106,7 @@ public:
 	 * @return An unsigned integer representing the value, if possible.
 	 * @throws WrongTypeException if the value is not an integer.
 	 */
-	virtual uint32 getUnsigned() throw(WrongTypeException);
+	virtual uint32 getUnsigned();
 
 	/**
 	 * Print the value to an std::ostream.
@@ -137,7 +137,7 @@ public:
 	 * @return The current Value, only negated.
 	 * @throws WrongTypeException if negation is not possible.
 	 */
-	virtual ValuePtr negate() throw(WrongTypeException);
+	virtual ValuePtr negate();
 
 	/**
 	 * Operator precedence for this value.
@@ -186,9 +186,9 @@ public:
 	IntValue(uint32 val, bool isSigned) : _val(val), _isSigned(isSigned) { }
 
 	bool isInteger();
-	bool isSignedValue() throw(WrongTypeException);
-	int32 getSigned() throw(WrongTypeException);
-	uint32 getUnsigned() throw(WrongTypeException);
+	bool isSignedValue();
+	int32 getSigned();
+	uint32 getUnsigned();
 
 	ValuePtr dup(std::ostream &output);
 
@@ -208,7 +208,7 @@ public:
 	AddressValue(uint32 addr) : IntValue(addr, false) { }
 
 	bool isAddress();
-	int32 getSigned() throw(WrongTypeException);
+	int32 getSigned();
 
 	ValuePtr dup(std::ostream &output);
 
@@ -232,7 +232,7 @@ public:
 	RelAddressValue(uint32 baseaddr, int32 offset) : IntValue(offset, true), _baseaddr(baseaddr) { };
 
 	bool isAddress();
-	uint32 getUnsigned() throw(WrongTypeException);
+	uint32 getUnsigned();
 
 	ValuePtr dup(std::ostream &output);
 
@@ -335,7 +335,7 @@ public:
 
 	virtual std::ostream &print(std::ostream &output) const;
 
-	virtual ValuePtr negate() throw(WrongTypeException);
+	virtual ValuePtr negate();
 
 	virtual int precedence() const;
 };
@@ -377,7 +377,7 @@ public:
 	 * @param val The value to negate.
 	 */
 	NegatedValue(ValuePtr val) : UnaryOpValue(val, "!", false) { }
-	virtual ValuePtr negate() throw(WrongTypeException);
+	virtual ValuePtr negate();
 };
 
 /**

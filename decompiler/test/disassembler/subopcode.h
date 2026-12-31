@@ -27,7 +27,7 @@
 class SubOpcodeDisassembler : public SimpleDisassembler {
 public:
 	SubOpcodeDisassembler(InstVec &insts);
-	void doDisassemble() throw(std::exception);
+	void doDisassemble();
 };
 
 class SubOpcodeFakeInstruction : public Instruction {
